@@ -1,7 +1,8 @@
 from fastapi import FastAPI
 
-app = FastAPI()
+from app.modules.ingest.router import router as ingest_router
 
-@app.get("/health")
-def health():
-    return {"status": "ok"}
+
+app = FastAPI()
+app.include_router(ingest_router)
+
